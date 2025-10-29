@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "Event Booking API",
+    "description": "API для системы бронирования мест на мероприятия",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Get All Events",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/events",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "events"]
+        }
+      }
+    },
+    {
+      "name": "Get Event By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/events/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "events", "1"]
+        }
+      }
+    },
+    {
+      "name": "Reserve Seat",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": 1,\n  \"user_id\": \"user123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/bookings/reserve",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "bookings", "reserve"]
+        }
+      }
+    },
+    {
+      "name": "Get User Bookings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/bookings/user/user123",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "bookings", "user", "user123"]
+        }
+      }
+    },
+    {
+      "name": "Get Event Bookings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/bookings/event/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "bookings", "event", "1"]
+        }
+      }
+    },
+    {
+      "name": "Cancel Booking",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"user123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/bookings/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "bookings", "1"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
+
